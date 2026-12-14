@@ -1,0 +1,11 @@
+case=normal max_peers=21 out_max=10 in_max=11 inbound_requests=5 final_state=in=5/11 out=10/10 reserved_protected=0 case_sha256=9bf9c4a70a4dbf63ee56024a31e18006cafed917624439305b732ea63eefb518
+case=inbound-flood max_peers=21 out_max=10 in_max=11 inbound_requests=200 final_state=in=11/11 out=10/10 reserved_protected=0 case_sha256=3b1b537ca98f7fabe61050ed16e184a501988ae9b260ee5abf334af3118461f5
+case=reserved-protection max_peers=21 out_max=10 in_max=11 inbound_requests=200 final_state=in=8/11 out=10/10 reserved_protected=3 case_sha256=afdce93b7d65b0b943a44bc642560925e284b10de6ddf5f9e13d178169a6d027
+case=cluster-peer max_peers=21 out_max=10 in_max=11 inbound_requests=5 final_state=in=5/11 out=10/10 reserved_protected=3 case_sha256=2763c2a8f61d753069aaec3853475fa97a85f74c2f6afd729e485cde898d1eba
+case=same-ip-flood max_peers=21 out_max=10 in_max=11 inbound_requests=50 final_state=in=2/11 out=10/10 reserved_protected=0 case_sha256=3b219a5e2e206e4720f54660164232ae1dd66179c6406bacb8e8381e5c492c97
+result case=cluster-peer final=in=5/11 out=10/10 reserved_protected=3 expected=in=5/11 out=10/10 reserved_protected=3
+result case=inbound-flood final=in=11/11 out=10/10 reserved_protected=0 expected=in=11/11 out=10/10 reserved_protected=0
+result case=normal final=in=5/11 out=10/10 reserved_protected=0 expected=in=5/11 out=10/10 reserved_protected=0
+result case=reserved-protection final=in=8/11 out=10/10 reserved_protected=3 expected=in=8/11 out=10/10 reserved_protected=3
+result case=same-ip-flood final=in=2/11 out=10/10 reserved_protected=0 expected=in=2/11 out=10/10 reserved_protected=0
+simulator=PASS
